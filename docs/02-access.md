@@ -20,6 +20,12 @@ AD security groups · Windows file shares · Group Policy drive maps · Windows 
 
 Maya belongs to GG_Dispatch. That group is a member of DL_Dispatch_Modify, which carries the permission to modify the Dispatch folder. Checking the nested membership made it possible to trace access without editing permissions on individual files.
 
+### Share and NTFS permissions
+
+On each share, the matching domain-local group received Change and Read at the share and Modify on NTFS. I removed Everyone from the share permissions. Drive mapping was targeted by departmental global group; the workstation lock policy was linked separately to the Workstations OU.
+
+---
+
 ## Phase 2: Test from employee accounts
 
 | Test | Observed outcome |
@@ -30,6 +36,8 @@ Maya belongs to GG_Dispatch. That group is a member of DL_Dispatch_Modify, which
 | Remaining department mappings | All three tests pass |
 
 **Why test a denial?** Successfully opening Dispatch proves Maya can work. Being denied Finance demonstrates the department boundary.
+
+---
 
 ## Phase 3: Apply workstation security
 

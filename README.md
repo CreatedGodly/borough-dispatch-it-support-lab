@@ -2,7 +2,7 @@
 
 > **Windows domain administration & service desk operations** — I built a Windows environment for a fictional dispatch company, then used it to investigate the kinds of problems an employee might report on a Monday morning.
 
-![Active Directory](badges/ad.svg) ![Group Policy](badges/gpo.svg) ![PowerShell](badges/ps.svg) ![Jira Service Management](badges/jira.svg) ![Oracle VirtualBox](badges/vb.svg)
+[![Active Directory](badges/ad.svg)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/) [![Group Policy](badges/gpo.svg)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview) [![PowerShell](badges/ps.svg)](https://learn.microsoft.com/en-us/powershell/) [![Jira Service Management](badges/jira.svg)](https://www.atlassian.com/software/jira/service-management) [![Oracle VirtualBox](badges/vb.svg)](https://www.virtualbox.org/)
 
 ---
 
@@ -51,9 +51,13 @@ For support cases I used **PowerShell** to check account state, trace group memb
 - **[Troubleshooting & Recovery](https://learn.microsoft.com/en-us/powershell/)** — Used PowerShell to diagnose DNS failures, unlock an account, and restore a deleted file.
 - **[Service Desk Operations](https://www.atlassian.com/software/jira/service-management)** — Documented and closed seven Jira lab tickets and wrote a guide for troubleshooting a missing drive.
 
+---
+
 ## Tech stack
 
 Windows Server 2025 · Windows 11 · Oracle VirtualBox · Active Directory Domain Services · DNS · Group Policy · Windows PowerShell 5.1 · Jira Service Management
+
+---
 
 ## About
 
