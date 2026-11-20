@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Borough Dispatch IT Support Lab</title>
+  <style>
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+background-color: #1a1a1a;
+border: none;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Borough Dispatch IT Support Lab</h1>
+</header>
+<h1 id="borough-dispatch-it-support-lab">Borough Dispatch IT Support
+Lab</h1>
+<blockquote>
+<p><strong>Windows domain administration &amp; service desk
+operations</strong> — I built a Windows environment for a fictional
+dispatch company, then used it to investigate the kinds of problems an
+employee might report on a Monday morning.</p>
+</blockquote>
+<p><svg id="svg_bb114ccc7787054ef74c" alt="Active Directory" width="130" height="23" viewBox="0 0 130 23"><rect width="100%" height="100%" fill="#087c69" /><text x="9" y="16" fill="white" font-family="Arial,sans-serif" font-size="12">Active Directory</text></svg> <svg id="svg_8f0916f41fd60369d42e" alt="Group Policy" width="102" height="23" viewBox="0 0 102 23"><rect width="100%" height="100%" fill="#11669a" /><text x="9" y="16" fill="white" font-family="Arial,sans-serif" font-size="12">Group Policy</text></svg> <svg id="svg_660827137327378841c0" alt="PowerShell" width="88" height="23" viewBox="0 0 88 23"><rect width="100%" height="100%" fill="#385a9d" /><text x="9" y="16" fill="white" font-family="Arial,sans-serif" font-size="12">PowerShell</text></svg> <svg id="svg_c1f164cf804e50a33e30" alt="Jira Service Management" width="179" height="23" viewBox="0 0 179 23"><rect width="100%" height="100%" fill="#6048a0" /><text x="9" y="16" fill="white" font-family="Arial,sans-serif" font-size="12">Jira Service Management</text></svg> <svg id="svg_09c59842e65a12f5891a" alt="Oracle VirtualBox" width="137" height="23" viewBox="0 0 137 23"><rect width="100%" height="100%" fill="#46576d" /><text x="9" y="16" fill="white" font-family="Arial,sans-serif" font-size="12">Oracle VirtualBox</text></svg></p>
+<hr />
+<h2 id="overview--tools-and-skills">Overview · Tools and skills</h2>
+<p>I used <strong>Oracle VirtualBox</strong> to run Windows Server 2025
+and a Windows 11 workstation, then built a domain for 20 fictional
+employees. With <strong>Active Directory</strong> I created accounts and
+nested department groups; with <strong>Group Policy</strong> I mapped
+five department drives and enforced a 10-minute workstation lock.</p>
+<p>For support cases I used <strong>PowerShell</strong> to check account
+state, trace group membership and compare DNS results with TCP
+connectivity. In <strong>Jira Service Management</strong>, I documented
+the symptom, the action taken and what I verified from the employee’s
+workstation.</p>
+<p><svg id="svg_a29b6d5c39a2692a9a9d" alt="Tools and skills: Active Directory, Group Policy, PowerShell and Jira, with verified lab results" viewBox="0 0 960 410" font-family="Segoe UI, DejaVu Sans, sans-serif" width="960" height="410"><title>Tools and skills demonstrated</title><defs><linearGradient id="svg_a29b6d5c39a2692a9a9d_g0" x2="1" y2="1"><stop stop-color="#103d39"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_a29b6d5c39a2692a9a9d_g1" x2="1" y2="1"><stop stop-color="#163958"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_a29b6d5c39a2692a9a9d_g2" x2="1" y2="1"><stop stop-color="#34294e"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_a29b6d5c39a2692a9a9d_g3" x2="1" y2="1"><stop stop-color="#473428"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient></defs><rect x="0" y="0" width="960" height="410" rx="0" fill="#101b30" stroke="none" /><text x="32" y="31" fill="#41d5a1" font-size="12" font-weight="700">BOROUGH DISPATCH   /   FIELD NOTES</text><text x="855" y="31" fill="#b7c7dc" font-size="12" font-weight="700">FIG.  00</text><text x="32" y="70" fill="#f8fafc" font-size="31" font-weight="700">Tools and skills demonstrated</text><text x="33" y="98" fill="#b7c7dc" font-size="16" font-weight="400">Oracle VirtualBox   /   Windows Server 2025 + Windows 11   /   20 employee accounts</text><rect x="32" y="139" width="211" height="181" rx="12" fill="url(#g0)" stroke="#41d5a1" /><text x="49" y="168" fill="#41d5a1" font-size="12" font-weight="700">01   /   IDENTITY</text><text x="49" y="199" fill="#f8fafc" font-size="21" font-weight="700">Active Directory</text><path d="M49 214 L226 214" stroke="#41d5a1" stroke-width="2" /><text x="49" y="241" fill="#f8fafc" font-size="15" font-weight="400">Provision users</text><text x="49" y="264" fill="#f8fafc" font-size="15" font-weight="400">Verify domain sign-in</text><text x="49" y="287" fill="#f8fafc" font-size="15" font-weight="400">Nest security groups</text><rect x="259" y="139" width="211" height="181" rx="12" fill="url(#g1)" stroke="#53b7fa" /><text x="276" y="168" fill="#53b7fa" font-size="12" font-weight="700">02   /   POLICY</text><text x="276" y="199" fill="#f8fafc" font-size="21" font-weight="700">Group Policy</text><path d="M276 214 L453 214" stroke="#53b7fa" stroke-width="2" /><text x="276" y="241" fill="#f8fafc" font-size="15" font-weight="400">Map department drives</text><text x="276" y="264" fill="#f8fafc" font-size="15" font-weight="400">Refresh user policy</text><text x="276" y="287" fill="#f8fafc" font-size="15" font-weight="400">Enforce inactivity lock</text><rect x="486" y="139" width="211" height="181" rx="12" fill="url(#g2)" stroke="#b69aff" /><text x="503" y="168" fill="#b69aff" font-size="12" font-weight="700">03   /   DIAGNOSTICS</text><text x="503" y="199" fill="#f8fafc" font-size="21" font-weight="700">PowerShell</text><path d="M503 214 L680 214" stroke="#b69aff" stroke-width="2" /><text x="503" y="241" fill="#f8fafc" font-size="15" font-weight="400">Inspect account state</text><text x="503" y="264" fill="#f8fafc" font-size="15" font-weight="400">Test DNS and TCP 445</text><text x="503" y="287" fill="#f8fafc" font-size="15" font-weight="400">Restore and verify files</text><rect x="713" y="139" width="211" height="181" rx="12" fill="url(#g3)" stroke="#ffba65" /><text x="730" y="168" fill="#ffba65" font-size="12" font-weight="700">04   /   SERVICE DESK</text><text x="730" y="199" fill="#f8fafc" font-size="21" font-weight="700">Jira</text><path d="M730 214 L907 214" stroke="#ffba65" stroke-width="2" /><text x="730" y="241" fill="#f8fafc" font-size="15" font-weight="400">Document symptoms</text><text x="730" y="264" fill="#f8fafc" font-size="15" font-weight="400">Record diagnostic tests</text><text x="730" y="287" fill="#f8fafc" font-size="15" font-weight="400">Close verified cases</text><path d="M32 360 L928 360" stroke="#7892aa" stroke-width="2" /><text x="32" y="389" fill="#f8fafc" font-size="15" font-weight="400">Verified outcomes  /  Domain sign-in, department isolation and recovery of one deleted file.</text></svg></p>
+<hr />
+<h2 id="lab-parts">Lab parts</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Focus</th>
+<th>Verified outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="docs/01-domain.md">01 · Domain and identity</a></td>
+<td>AD DS, DNS, Windows 11</td>
+<td>Maya signed in on the domain workstation</td>
+</tr>
+<tr class="even">
+<td><a href="docs/02-access.md">02 · Department access</a></td>
+<td>Security groups, shares, Group Policy</td>
+<td>Allowed and denied operations tested</td>
+</tr>
+<tr class="odd">
+<td><a href="docs/03-support.md">03 · Help desk operations</a></td>
+<td>Jira, PowerShell, file recovery</td>
+<td>IT-1 through IT-7 resolved</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="architecture-at-a-glance">Architecture at a glance</h2>
+<p><strong>01 · Domain foundation</strong></p>
+<p><svg id="svg_38bfa861b525a295e714" alt="Windows host boundary, two virtual machines and external Jira workspace" viewBox="0 0 960 410" font-family="Segoe UI, DejaVu Sans, sans-serif" width="960" height="410"><title>Inside the Windows domain</title><defs><linearGradient id="svg_38bfa861b525a295e714_g0" x2="1" y2="1"><stop stop-color="#103d39"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_38bfa861b525a295e714_g1" x2="1" y2="1"><stop stop-color="#163958"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_38bfa861b525a295e714_g2" x2="1" y2="1"><stop stop-color="#34294e"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_38bfa861b525a295e714_g3" x2="1" y2="1"><stop stop-color="#473428"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient></defs><rect x="0" y="0" width="960" height="410" rx="0" fill="#f0f6fb" stroke="none" /><text x="32" y="31" fill="#39738a" font-size="12" font-weight="700">BOROUGH DISPATCH   /   FIELD NOTES</text><text x="855" y="31" fill="#39738a" font-size="12" font-weight="700">FIG.  01</text><text x="32" y="70" fill="#17334b" font-size="31" font-weight="700">Inside the Windows domain</text><text x="33" y="98" fill="#4a627a" font-size="16" font-weight="400">The employee workstation uses the domain controller for DNS, authentication and policy.</text><rect x="27" y="119" width="615" height="221" rx="14" fill="#e4eef8" stroke="#4589b3" stroke-dasharray="7 4" /><text x="43" y="143" fill="#296785" font-size="12" font-weight="700">WINDOWS 10 PRO HOST   /   ORACLE VIRTUALBOX</text><rect x="44" y="156" width="246" height="159" rx="12" fill="url(#g1)" stroke="#53b7fa" /><text x="61" y="185" fill="#53b7fa" font-size="12" font-weight="700">CLIENT   /   10.30.10.20</text><text x="61" y="216" fill="#f8fafc" font-size="21" font-weight="700">BD-PC01</text><path d="M61 231 L273 231" stroke="#53b7fa" stroke-width="2" /><text x="61" y="258" fill="#f8fafc" font-size="15" font-weight="400">Windows 11</text><text x="61" y="281" fill="#f8fafc" font-size="15" font-weight="400">Domain-joined workstation</text><text x="300" y="243" fill="#226386" font-size="25" font-weight="700">→</text><rect x="339" y="156" width="283" height="159" rx="12" fill="url(#g0)" stroke="#41d5a1" /><text x="356" y="185" fill="#41d5a1" font-size="12" font-weight="700">SERVER   /   10.30.10.10</text><text x="356" y="216" fill="#f8fafc" font-size="21" font-weight="700">BD-DC01</text><path d="M356 231 L605 231" stroke="#41d5a1" stroke-width="2" /><text x="356" y="258" fill="#f8fafc" font-size="15" font-weight="400">Windows Server 2025</text><text x="356" y="281" fill="#f8fafc" font-size="15" font-weight="400">AD DS, DNS and file shares</text><rect x="673" y="156" width="254" height="159" rx="12" fill="url(#g2)" stroke="#b69aff" /><text x="690" y="185" fill="#b69aff" font-size="12" font-weight="700">OUTSIDE THE VM HOST</text><text x="690" y="216" fill="#f8fafc" font-size="21" font-weight="700">Jira Service Desk</text><path d="M690 231 L910 231" stroke="#b69aff" stroke-width="2" /><text x="690" y="258" fill="#f8fafc" font-size="15" font-weight="400">Technician records cases</text><text x="690" y="281" fill="#f8fafc" font-size="15" font-weight="400">and verification results.</text><path d="M32 360 L928 360" stroke="#7892aa" stroke-width="2" /><text x="32" y="389" fill="#17334b" font-size="15" font-weight="400">Domain  /  boroughdispatch.test                         DNS used by the workstation  /  10.30.10.10</text></svg></p>
+<p><strong>02 · Department access</strong></p>
+<p><svg id="svg_837a972d1fc951bd4cf0" alt="Group permissions and drive mapping for Maya" viewBox="0 0 960 410" font-family="Segoe UI, DejaVu Sans, sans-serif" width="960" height="410"><title>One folder, two paths</title><defs><linearGradient id="svg_837a972d1fc951bd4cf0_g0" x2="1" y2="1"><stop stop-color="#103d39"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_837a972d1fc951bd4cf0_g1" x2="1" y2="1"><stop stop-color="#163958"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_837a972d1fc951bd4cf0_g2" x2="1" y2="1"><stop stop-color="#34294e"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_837a972d1fc951bd4cf0_g3" x2="1" y2="1"><stop stop-color="#473428"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient></defs><rect x="0" y="0" width="960" height="410" rx="0" fill="#101b30" stroke="none" /><text x="32" y="31" fill="#41d5a1" font-size="12" font-weight="700">BOROUGH DISPATCH   /   FIELD NOTES</text><text x="855" y="31" fill="#b7c7dc" font-size="12" font-weight="700">FIG.  02</text><text x="32" y="70" fill="#f8fafc" font-size="31" font-weight="700">One folder, two paths</text><text x="33" y="98" fill="#b7c7dc" font-size="16" font-weight="400">Maya Patel  /  Dispatch department  /  Signed in to BD-PC01</text><rect x="32" y="134" width="408" height="180" rx="12" fill="url(#g0)" stroke="#41d5a1" /><text x="49" y="163" fill="#41d5a1" font-size="12" font-weight="700">01   /   AUTHORIZATION</text><text x="49" y="194" fill="#f8fafc" font-size="21" font-weight="700">May Maya modify the folder?</text><path d="M49 209 L423 209" stroke="#41d5a1" stroke-width="2" /><text x="49" y="236" fill="#f8fafc" font-size="15" font-weight="400">Maya belongs to GG_Dispatch.</text><text x="49" y="259" fill="#f8fafc" font-size="15" font-weight="400">GG_Dispatch belongs to DL_Dispatch_Modify.</text><text x="49" y="282" fill="#f8fafc" font-size="15" font-weight="400">The permission group grants Modify access.</text><rect x="472" y="134" width="456" height="180" rx="12" fill="url(#g1)" stroke="#53b7fa" /><text x="489" y="163" fill="#53b7fa" font-size="12" font-weight="700">02   /   DRIVE MAPPING</text><text x="489" y="194" fill="#f8fafc" font-size="21" font-weight="700">Where does S: take her?</text><path d="M489 209 L911 209" stroke="#53b7fa" stroke-width="2" /><text x="489" y="236" fill="#f8fafc" font-size="15" font-weight="400">User Group Policy maps the department drive.</text><text x="489" y="259" fill="#f8fafc" font-size="15" font-weight="400">S: points to the Dispatch share on BD-DC01.</text><text x="489" y="282" fill="#f8fafc" font-size="15" font-weight="400">The mapping itself grants no file permissions.</text><path d="M32 360 L928 360" stroke="#7892aa" stroke-width="2" /><text x="32" y="389" fill="#f8fafc" font-size="15" font-weight="400">Verified  /  Maya could work in Dispatch. Her account was denied access to Finance.</text></svg></p>
+<p><strong>03 · Support triage</strong></p>
+<p><svg id="svg_4763aef60f6cbcd433b3" alt="Three ticket outcomes for mapping, membership and DNS faults" viewBox="0 0 960 410" font-family="Segoe UI, DejaVu Sans, sans-serif" width="960" height="410"><title>“My department drive is missing.”</title><defs><linearGradient id="svg_4763aef60f6cbcd433b3_g0" x2="1" y2="1"><stop stop-color="#103d39"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_4763aef60f6cbcd433b3_g1" x2="1" y2="1"><stop stop-color="#163958"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_4763aef60f6cbcd433b3_g2" x2="1" y2="1"><stop stop-color="#34294e"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient><linearGradient id="svg_4763aef60f6cbcd433b3_g3" x2="1" y2="1"><stop stop-color="#473428"></stop><stop offset="1" stop-color="#15233a"></stop></linearGradient></defs><rect x="0" y="0" width="960" height="410" rx="0" fill="#101b30" stroke="none" /><text x="32" y="31" fill="#41d5a1" font-size="12" font-weight="700">BOROUGH DISPATCH   /   FIELD NOTES</text><text x="855" y="31" fill="#b7c7dc" font-size="12" font-weight="700">FIG.  03</text><text x="32" y="70" fill="#f8fafc" font-size="31" font-weight="700">“My department drive is missing.”</text><text x="33" y="98" fill="#b7c7dc" font-size="16" font-weight="400">Compare three observations before choosing a fix. Each card refers to a separate lab ticket.</text><rect x="32" y="133" width="286" height="200" rx="12" fill="url(#g0)" stroke="#41d5a1" /><text x="49" y="162" fill="#41d5a1" font-size="12" font-weight="700">IT-3   /   MAPPING</text><text x="49" y="193" fill="#f8fafc" font-size="21" font-weight="700">Direct path opens</text><path d="M49 208 L301 208" stroke="#41d5a1" stroke-width="2" /><text x="49" y="235" fill="#f8fafc" font-size="15" font-weight="400">Refresh user policy on BD-PC01.</text><text x="49" y="258" fill="#f8fafc" font-size="15" font-weight="400">Retest S: as Maya.</text><text x="49" y="281" fill="#f8fafc" font-size="15" font-weight="400">Result: mapping restored.</text><rect x="336" y="133" width="286" height="200" rx="12" fill="url(#g1)" stroke="#53b7fa" /><text x="353" y="162" fill="#53b7fa" font-size="12" font-weight="700">IT-6   /   ACCESS</text><text x="353" y="193" fill="#f8fafc" font-size="21" font-weight="700">Access denied</text><path d="M353 208 L605 208" stroke="#53b7fa" stroke-width="2" /><text x="353" y="235" fill="#f8fafc" font-size="15" font-weight="400">Check Dispatch membership.</text><text x="353" y="258" fill="#f8fafc" font-size="15" font-weight="400">Restore it; sign in again.</text><text x="353" y="281" fill="#f8fafc" font-size="15" font-weight="400">Result: save and reopen pass.</text><rect x="640" y="133" width="286" height="200" rx="12" fill="url(#g2)" stroke="#b69aff" /><text x="657" y="162" fill="#b69aff" font-size="12" font-weight="700">IT-5   /   DNS</text><text x="657" y="193" fill="#f8fafc" font-size="21" font-weight="700">Lookup times out</text><path d="M657 208 L909 208" stroke="#b69aff" stroke-width="2" /><text x="657" y="235" fill="#f8fafc" font-size="15" font-weight="400">TCP 445 still answers by IP.</text><text x="657" y="258" fill="#f8fafc" font-size="15" font-weight="400">Restore the client DNS setting.</text><text x="657" y="281" fill="#f8fafc" font-size="15" font-weight="400">Result: name and folder open¹.</text><path d="M32 360 L928 360" stroke="#7892aa" stroke-width="2" /><text x="32" y="389" fill="#f8fafc" font-size="15" font-weight="400">¹ After repair, the name resolved and the folder opened. Folder access during the DNS fault was not tested.</text></svg></p>
+<hr />
+<h2 id="skills-demonstrated">Skills demonstrated</h2>
+<ul>
+<li><strong>Identity verification:</strong> checked an employee’s
+account and group membership on the controller, then verified sign-in on
+the workstation.</li>
+<li><strong>Access control:</strong> traced department membership to
+folder permissions and tested an unauthorized department
+separately.</li>
+<li><strong>Troubleshooting:</strong> compared DNS resolution with
+direct-IP connectivity before changing the client configuration.</li>
+<li><strong>Recovery:</strong> restored one deleted file and verified
+its contents and the employee’s ability to read it.</li>
+</ul>
+<h2 id="tech-stack">Tech stack</h2>
+<p>Windows Server 2025 · Windows 11 · Oracle VirtualBox · Active
+Directory Domain Services · DNS · Group Policy · Windows PowerShell 5.1
+· Jira Service Management</p>
+<h2 id="about">About</h2>
+<p>A hands-on portfolio project for Level 1 IT support, with a focus on
+Windows identity and departmental access. Layout reference: <a href="https://github.com/AlvinAlves27/enterprise-identity-lab">Alvin
+Alves’s Enterprise Identity Lab</a>.</p>
+</body>
+</html>
