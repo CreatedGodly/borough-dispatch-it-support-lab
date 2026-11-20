@@ -44,10 +44,12 @@ For support cases I used **PowerShell** to check account state, trace group memb
 
 ## Skills demonstrated
 
-- **Identity verification:** checked an employee’s account and group membership on the controller, then verified sign-in on the workstation.
-- **Access control:** traced department membership to folder permissions and tested an unauthorized department separately.
-- **Troubleshooting:** compared DNS resolution with direct-IP connectivity before changing the client configuration.
-- **Recovery:** restored one deleted file and verified its contents and the employee’s ability to read it.
+- **[Virtualization & Networking](https://www.virtualbox.org/)** — Built two Windows VMs in VirtualBox and configured NAT, static IPs, and DNS.
+- **[Identity Administration](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/)** — Deployed an Active Directory domain and organized 20 employee accounts across five departments.
+- **[Access Control](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control)** — Secured five departmental shares with nested groups and NTFS permissions; tested allowed and denied access.
+- **[Workstation Management](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview)** — Joined Windows 11 to the domain and applied Group Policy for drive mappings and a 10-minute idle lock.
+- **[Troubleshooting & Recovery](https://learn.microsoft.com/en-us/powershell/)** — Used PowerShell to diagnose DNS failures, unlock an account, and restore a deleted file.
+- **[Service Desk Operations](https://www.atlassian.com/software/jira/service-management)** — Documented and closed seven Jira lab tickets and wrote a guide for troubleshooting a missing drive.
 
 ## Tech stack
 
