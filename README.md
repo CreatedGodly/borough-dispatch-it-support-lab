@@ -35,7 +35,6 @@ I built a Windows domain for Borough Dispatch, a fictional company with 20 emplo
 
 ## About
 
-**Daniel Singh**  
-IT Support Technician based in Queens, NY.
+Built & documented by **Daniel Singh** - IT Support Technician based in Queens, NY.
 
-[LinkedIn](https://www.linkedin.com/in/daniel-singh-07566538b/)
+- [LinkedIn](https://www.linkedin.com/in/daniel-singh-07566538b/)
