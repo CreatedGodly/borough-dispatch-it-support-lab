@@ -35,4 +35,7 @@ I built a Windows domain for Borough Dispatch, a fictional company with 20 emplo
 
 ## About
 
-A hands-on portfolio project for Level 1 IT support, with a focus on Windows identity and departmental access. Layout reference: [Alvin Alves’s Enterprise Identity Lab](https://github.com/AlvinAlves27/enterprise-identity-lab).
+**Daniel Singh**  
+IT Support Technician based in Queens, NY.
+
+Layout reference: [Alvin Alves’s Enterprise Identity Lab](https://github.com/AlvinAlves27/enterprise-identity-lab).
