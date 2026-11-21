@@ -20,9 +20,17 @@ The first two tickets were **retrospectives** of problems encountered during the
 | **IT-6** | Maya could sign in but received *Access denied* opening Dispatch | Restored her department group membership, started a fresh session, and verified that she could save and reopen a file. |
 | **IT-7** | A departmental file was deleted | Restored the file from an external copy, checked both lines of its contents, and verified Maya could read it from `BD-PC01`. |
 
-## Use a diagnostic test to choose the fix
+## IT-3 · Restore Maya’s missing S: drive
 
-**IT-5: Is the server unreachable, or is the name lookup failing?** After deliberately changing the workstation’s DNS setting, I ran two checks from `BD-PC01`:
+I removed the mapping in Maya’s session on BD-PC01. Although S: disappeared, Maya could still open `\\BD-DC01\Dispatch` directly. I ran `gpupdate /target:user /force` in her session and verified that the drive returned and opened. Her group memberships and the folder permissions stayed unchanged.
+
+## IT-4 · Recover Maya’s locked account
+
+For this exercise I applied a temporary five-attempt lockout policy only to Maya. After the failed sign-ins, Active Directory showed `Enabled=True` and `LockedOut=True`. I unlocked `maya.patel` and confirmed `LockedOut=False`. Maya then signed in with her existing password and opened Dispatch. I removed her temporary policy assignment and verified that no fine-grained password policy remained applied to her.
+
+## IT-5 · Diagnose a DNS timeout on BD-PC01
+
+After deliberately changing the workstation’s DNS setting, I ran two checks from `BD-PC01`:
 
 ```powershell
 Resolve-DnsName BD-DC01.boroughdispatch.test -DnsOnly
@@ -31,7 +39,21 @@ Test-NetConnection -ComputerName 10.30.10.10 -Port 445
 
 The name lookup timed out, but the TCP connection to port 445 succeeded by IP. That narrowed the investigation: the workstation could still reach the server’s file-sharing port without using DNS. I restored the client DNS setting to `10.30.10.10`, cleared the DNS cache, and repeated the lookup. The name resolved, and Maya could open the folder by its full network path. Folder access during the fault was not tested; the failed lookup and successful TCP test were the evidence used to choose the fix.
 
-**IT-3 and IT-6: Is the shortcut missing, or has the employee lost access?** In both cases, the useful first test was to open the Dispatch folder directly. In IT-3, the folder opened, so I refreshed user policy on the affected workstation to restore the mapping. In IT-6, the direct path returned *Access denied*. I checked Maya’s group membership and restored the missing `GG_Dispatch` membership. No folder permissions needed to change.
+## IT-6 · Restore Maya’s Dispatch membership
+
+Before the exercise, Maya saved `IT6-Access-Test.txt` in Dispatch. I removed her from `GG_Dispatch` and started a fresh sign-in session. This time the direct network path returned *Access denied*; in IT-3, that same test had succeeded. I restored her group membership and signed her in again. Maya reopened the original file, added “Access restored after group membership repair,” saved it, and reopened it to verify the change. Share and NTFS permissions stayed unchanged.
+
+## IT-7 · Restore Maya’s Dispatch test file
+
+I used the file Maya edited in IT-6 for a single-file recovery exercise. I copied it to `\\VBOXSVR\BD_Backups` on the physical host’s external drive and read the backup to confirm both lines before deleting the original.
+
+I read the external backup and confirmed both lines.
+
+After deleting the original, `Test-Path` returned `False`.
+
+I restored the file to its original Dispatch path and verified both lines on BD-DC01.
+
+From BD-PC01, Maya opened the restored file and confirmed that her IT-6 update was present.
 
 ## Turn a resolved case into a reusable guide
 
