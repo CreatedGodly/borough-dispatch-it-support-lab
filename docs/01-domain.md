@@ -1,6 +1,6 @@
 # Part 1: Build the Windows Domain
 
-> **Objective:** I built a Windows domain for Borough Dispatch, a fictional company with 20 employees across five departments. My first goal was to give an employee one company account they could use to sign in to a workstation. I followed Maya Patel from her Dispatch account in Active Directory to her first verified sign-in on `BD-PC01`.
+> **Objective:** I built a Windows domain for Borough Dispatch, a fictional company with 20 employees across five departments. To test the setup from a new hire’s perspective, I followed Maya Patel through onboarding: I created her account, added her to the Dispatch group, and verified that she could sign in to a company workstation.
 
 ## Architecture: The Borough Dispatch Windows domain
 
@@ -88,7 +88,7 @@ At the Windows sign-in screen, I chose **Other user** and entered `maya.patel@bo
 
 ![BD-PC01 sign-in screen with Maya Patel’s domain account entered under Other user](../part-1/maya-sign-in.png)
 
-I signed in to `BD-PC01` as Maya Patel. PowerShell confirmed both her domain identity and her Dispatch group membership. I would use this same account in Part 2 to test which department folders she could open.
+On `BD-PC01`, `whoami` confirmed I was signed in as Maya Patel, and `whoami /groups` showed `GG_Dispatch` in her session. Maya could now sign in. To finish setting her up for work, I needed to give her access to Dispatch files while keeping Finance files out of reach.
 
 ![Maya’s Windows session on BD-PC01 shows her domain identity and enabled GG_Dispatch membership](../part-1/maya-session.png)
 
