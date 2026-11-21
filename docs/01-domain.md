@@ -6,7 +6,7 @@
 
 ![Windows domain foundation](../architecture/foundation.svg)
 
-This lab simulates the Windows network of a small dispatch company with 20 employees across five departments. Two virtual machines represent the two sides of an employee sign-in: the server where IT manages accounts and the workstation where an employee uses one.
+I built Borough Dispatch’s Windows environment on a single Windows 10 Pro host using Oracle VirtualBox. On the server, `BD-DC01`, I managed accounts for all 20 employees. On the Windows 11 workstation, `BD-PC01`, I could test what a new hire actually experienced. For Maya’s onboarding, that meant creating her Dispatch account on the server, then switching to the workstation to verify her sign-in.
 
 - **Virtualization and networking — Oracle VirtualBox:** I built both machines on a Windows 10 Pro host, connected them to `BoroughDispatch-NAT`, and assigned static IP addresses so the workstation could consistently reach the server.
 - **Identity management — Windows Server 2025, Active Directory, and DNS:** `BD-DC01` hosts the `boroughdispatch.test` domain. I organized employee accounts by department, assigned security group memberships, and configured DNS so Windows clients could locate the domain controller.
