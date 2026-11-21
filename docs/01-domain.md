@@ -2,7 +2,15 @@
 
 > **Objective:** I built a Windows domain for Borough Dispatch, a fictional company with 20 employees across five departments. My first goal was to give an employee one company account they could use to sign in to a workstation. I followed Maya Patel from her Dispatch account in Active Directory to her first verified sign-in on `BD-PC01`.
 
+## Architecture: The Borough Dispatch Windows domain
+
 ![Windows domain foundation](../architecture/foundation.svg)
+
+This lab simulates the Windows network of a small dispatch company with 20 employees across five departments. Two virtual machines represent the two sides of an employee sign-in: the server where IT manages accounts and the workstation where an employee uses one.
+
+- **Virtualization and networking — Oracle VirtualBox:** I built both machines on a Windows 10 Pro host, connected them to `BoroughDispatch-NAT`, and assigned static IP addresses so the workstation could consistently reach the server.
+- **Identity management — Windows Server 2025, Active Directory, and DNS:** `BD-DC01` hosts the `boroughdispatch.test` domain. I organized employee accounts by department, assigned security group memberships, and configured DNS so Windows clients could locate the domain controller.
+- **Workstation support and verification — Windows 11 and PowerShell:** I joined `BD-PC01` to the domain, tested DNS discovery and connectivity, then signed in as Maya Patel and verified that Windows recognized her Dispatch group membership.
 
 ## Create the first virtual machine
 
