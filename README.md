@@ -18,11 +18,11 @@ For support cases I used **PowerShell** to check account state, trace group memb
 
 ## Lab parts
 
-| Part | Focus | Verified outcome |
-| --- | --- | --- |
-| [01 · Domain and identity](docs/01-domain.md) | AD DS, DNS, Windows 11 | Maya signed in on the domain workstation |
-| [02 · Department access](docs/02-access.md) | Security groups, shares, Group Policy | Allowed and denied operations tested |
-| [03 · Help desk operations](docs/03-support.md) | Jira, PowerShell, file recovery | IT-1 through IT-7 resolved |
+| Lab Part | Skills Covered |
+| --- | --- |
+| [Part 1: Build the Windows Domain](docs/01-domain.md) | VM creation, network and DNS configuration, Active Directory deployment, user provisioning, workstation domain join |
+| [Part 2: Configure Department Access & Group Policy](docs/02-access.md) | Security group nesting, share and NTFS permissions, drive mapping, workstation lock policy |
+| [Part 3: Troubleshoot & Resolve Support Tickets](docs/03-support.md) | Jira ticket management, PowerShell diagnostics, account unlocks, access troubleshooting, file recovery |
 
 ---
 
