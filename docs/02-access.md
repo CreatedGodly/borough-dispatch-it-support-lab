@@ -6,7 +6,7 @@
 
 ![Permission chain and drive mapping](../architecture/access.svg)
 
-I configured file access for 20 employees across Dispatch, Drivers, Finance, HR, and IT. Each department had its own shared folder. Active Directory groups controlled membership, share and NTFS permissions controlled file access, and Group Policy mapped each employee’s department folder to `S:`. I tested from `BD-PC01` with an account from each department, checking that employees could work in their own share and were denied access to another department’s share.
+I created a shared folder for each of Borough Dispatch’s five departments. For Maya, I connected `GG_Dispatch` to the group with Modify permission on the Dispatch folder, then mapped that folder to `S:`. From her workstation session, I tested both sides of the setup: she could work with Dispatch files, and Windows denied her access to Finance. I then signed in as Hannah from Finance and verified the reverse.
 
 ## Create the department folders
 
