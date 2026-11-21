@@ -6,15 +6,11 @@
 
 ![Windows domain foundation](../architecture/foundation.svg)
 
-I built Borough Dispatch’s Windows environment on a single Windows 10 Pro host using Oracle VirtualBox. On the server, `BD-DC01`, I managed accounts for all 20 employees. On the Windows 11 workstation, `BD-PC01`, I could test what a new hire actually experienced. For Maya’s onboarding, that meant creating her Dispatch account on the server, then switching to the workstation to verify her sign-in.
-
-- **Virtualization and networking — Oracle VirtualBox:** I built both machines on a Windows 10 Pro host, connected them to `BoroughDispatch-NAT`, and assigned static IP addresses so the workstation could consistently reach the server.
-- **Identity management — Windows Server 2025, Active Directory, and DNS:** `BD-DC01` hosts the `boroughdispatch.test` domain. I organized employee accounts by department, assigned security group memberships, and configured DNS so Windows clients could locate the domain controller.
-- **Workstation support and verification — Windows 11 and PowerShell:** I joined `BD-PC01` to the domain, tested DNS discovery and connectivity, then signed in as Maya Patel and verified that Windows recognized her Dispatch group membership.
+I ran two virtual machines on a Windows 10 Pro host: `BD-DC01` for identity, DNS, and department shares, and `BD-PC01` to test what employees experienced at sign-in.
 
 ## Create the first virtual machine
 
-I started on a Windows 10 Pro host with Oracle VirtualBox. I configured `BD-DC01` with the Windows Server 2025 installation image, two virtual CPUs, 4 GB of RAM, and an 80 GB virtual disk.
+I configured `BD-DC01` with the Windows Server 2025 installation image, two virtual CPUs, 4 GB of RAM, and an 80 GB virtual disk.
 
 ![VirtualBox creation summary for BD-DC01](../part-1/server-vm.png)
 

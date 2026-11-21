@@ -1,20 +1,6 @@
 # Borough Dispatch IT Support Lab
 
-> **Windows domain administration & service desk operations** — I built a Windows environment for a fictional dispatch company, then used it to investigate the kinds of problems an employee might report on a Monday morning.
-
-[![Active Directory](badges/ad.svg)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/) [![Group Policy](badges/gpo.svg)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview) [![PowerShell](badges/ps.svg)](https://learn.microsoft.com/en-us/powershell/) [![Jira Service Management](badges/jira.svg)](https://www.atlassian.com/software/jira/service-management) [![Oracle VirtualBox](badges/vb.svg)](https://www.virtualbox.org/)
-
----
-
-## Overview · Tools and skills
-
-I used **Oracle VirtualBox** to run Windows Server 2025 and a Windows 11 workstation, then built a domain for 20 fictional employees. With **Active Directory** I created accounts and nested department groups; with **Group Policy** I mapped five department drives and enforced a 10-minute workstation lock.
-
-For support cases I used **PowerShell** to check account state, trace group membership and compare DNS results with TCP connectivity. In **Jira Service Management**, I documented the symptom, the action taken and what I verified from the employee’s workstation.
-
-![Tools and skills: Active Directory, Group Policy, PowerShell and Jira, with verified lab results](architecture/overview.svg)
-
----
+I built a Windows domain for Borough Dispatch, a fictional company with 20 employees across five departments. I followed Maya Patel from her first sign-in as a Dispatch hire through everyday support issues. When her department drive disappeared, I tested the share directly to distinguish a missing drive mapping from lost access. I recorded two build retrospectives and five controlled support exercises in Jira.
 
 ## Lab parts
 
@@ -24,34 +10,9 @@ For support cases I used **PowerShell** to check account state, trace group memb
 | [Part 2: Configure Department Access & Group Policy](docs/02-access.md) | Security group nesting, share and NTFS permissions, drive mapping, workstation lock policy |
 | [Part 3: Troubleshoot & Resolve Support Tickets](docs/03-support.md) | Jira ticket management, PowerShell diagnostics, account unlocks, access troubleshooting, file recovery |
 
----
+**Featured work:** [Diagnosing a DNS timeout on BD-PC01](docs/03-support.md#it-5--diagnose-a-dns-timeout-on-bd-pc01) · [KB-001: Troubleshoot a missing department drive](docs/KB-001.md)
 
-## Architecture at a glance
-
-**01 · Domain foundation**
-
-![Windows host boundary, two virtual machines and external Jira workspace](architecture/foundation.svg)
-
-**02 · Department access**
-
-![Group permissions and drive mapping for Maya](architecture/access.svg)
-
-**03 · Support triage**
-
-![Three ticket outcomes for mapping, membership and DNS faults](architecture/triage.svg)
-
----
-
-## Skills demonstrated
-
-- **Virtualization & Networking** — Built two Windows VMs in VirtualBox and configured NAT, static IPs, and DNS.
-- **Identity Administration** — Deployed an Active Directory domain and organized 20 employee accounts across five departments.
-- **Access Control** — Secured five departmental shares with nested groups and NTFS permissions; tested allowed and denied access.
-- **Workstation Management** — Joined Windows 11 to the domain and applied Group Policy for drive mappings and a 10-minute idle lock.
-- **Troubleshooting & Recovery** — Used PowerShell to diagnose DNS failures, unlock an account, and restore a deleted file.
-- **Service Desk Operations** — Documented and closed seven Jira lab tickets and wrote a guide for troubleshooting a missing drive.
-
----
+![Lab tools and verified outcomes](architecture/overview.svg)
 
 ## Tech Stack
 

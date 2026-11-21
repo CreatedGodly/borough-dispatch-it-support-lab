@@ -34,7 +34,7 @@ On the underlying folder, I granted it **Modify** for the folder, subfolders, an
 
 ## Test from the employee workstation
 
-I tested creating, reading, editing, renaming, and deleting a file in each employee’s own share. The Dispatch and Finance tests show how the same workstation handled two different accounts.
+I tested creating, reading, editing, renaming, and deleting a file with one representative account from each of the five departments. Maya and Hannah are the two examples shown here.
 
 ### Dispatch: open Dispatch, deny Finance
 
