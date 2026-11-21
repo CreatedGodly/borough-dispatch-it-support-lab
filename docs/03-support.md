@@ -24,6 +24,8 @@ The first two tickets were **retrospectives** of problems encountered during the
 
 I removed the mapping in Maya’s session on BD-PC01. Although S: disappeared, Maya could still open `\\BD-DC01\Dispatch` directly. I ran `gpupdate /target:user /force` in her session and verified that the drive returned and opened. Her group memberships and the folder permissions stayed unchanged.
 
+![File Explorer opens the Dispatch share directly while Maya’s drive mapping is missing.](../screenshots/support/it3-direct-path.png)
+
 <details>
 <summary>Ticket record: request and closure</summary>
 
@@ -36,6 +38,8 @@ I removed the mapping in Maya’s session on BD-PC01. Although S: disappeared, M
 ## IT-4 · Recover Maya’s locked account
 
 For this exercise I applied a temporary five-attempt lockout policy only to Maya. After the failed sign-ins, Active Directory showed `Enabled=True` and `LockedOut=True`. I unlocked `maya.patel` and confirmed `LockedOut=False`. Maya then signed in with her existing password and opened Dispatch. I removed her temporary policy assignment and verified that no fine-grained password policy remained applied to her.
+
+![Get-ADUser shows Maya’s account is enabled and locked out.](../screenshots/support/it4-account-state.png)
 
 <details>
 <summary>Ticket record: request and closure</summary>
