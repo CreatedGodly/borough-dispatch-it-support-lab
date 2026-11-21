@@ -76,15 +76,17 @@ Before joining the domain, I checked two things separately. The DNS service reco
 
 ### Place the workstation in Active Directory
 
-Once the DNS and connectivity checks passed, I joined `BD-PC01` to `boroughdispatch.test` and restarted it. At the Windows sign-in screen, I chose **Other user** and entered `maya.patel@boroughdispatch.test`. This tested whether an account created on the server could sign in on the workstation.
-
-![BD-PC01 sign-in screen with Maya Patel’s domain account entered under Other user](../part-1/maya-sign-in.png)
+Once the DNS and connectivity checks passed, I joined `BD-PC01` to `boroughdispatch.test` and restarted it.
 
 I moved its computer account into the Workstations OU. That gave me a place to apply computer policies, including the automatic screen lock I tested later. `BD-DC01` remained in the Domain Controllers OU.
 
 ![BD-PC01 computer account in the Workstations OU](../part-1/workstations-ou.png)
 
 ## Verify an employee sign-in
+
+At the Windows sign-in screen, I chose **Other user** and entered `maya.patel@boroughdispatch.test`. This tested whether an account created on the server could sign in on the workstation.
+
+![BD-PC01 sign-in screen with Maya Patel’s domain account entered under Other user](../part-1/maya-sign-in.png)
 
 I signed in to `BD-PC01` as Maya Patel. PowerShell confirmed both her domain identity and her Dispatch group membership. I would use this same account in Part 2 to test which department folders she could open.
 
