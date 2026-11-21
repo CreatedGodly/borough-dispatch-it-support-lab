@@ -44,18 +44,25 @@ For support cases I used **PowerShell** to check account state, trace group memb
 
 ## Skills demonstrated
 
-- **[Virtualization & Networking](https://www.virtualbox.org/)** — Built two Windows VMs in VirtualBox and configured NAT, static IPs, and DNS.
-- **[Identity Administration](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/)** — Deployed an Active Directory domain and organized 20 employee accounts across five departments.
-- **[Access Control](https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control)** — Secured five departmental shares with nested groups and NTFS permissions; tested allowed and denied access.
-- **[Workstation Management](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview)** — Joined Windows 11 to the domain and applied Group Policy for drive mappings and a 10-minute idle lock.
-- **[Troubleshooting & Recovery](https://learn.microsoft.com/en-us/powershell/)** — Used PowerShell to diagnose DNS failures, unlock an account, and restore a deleted file.
-- **[Service Desk Operations](https://www.atlassian.com/software/jira/service-management)** — Documented and closed seven Jira lab tickets and wrote a guide for troubleshooting a missing drive.
+- **Virtualization & Networking** — Built two Windows VMs in VirtualBox and configured NAT, static IPs, and DNS.
+- **Identity Administration** — Deployed an Active Directory domain and organized 20 employee accounts across five departments.
+- **Access Control** — Secured five departmental shares with nested groups and NTFS permissions; tested allowed and denied access.
+- **Workstation Management** — Joined Windows 11 to the domain and applied Group Policy for drive mappings and a 10-minute idle lock.
+- **Troubleshooting & Recovery** — Used PowerShell to diagnose DNS failures, unlock an account, and restore a deleted file.
+- **Service Desk Operations** — Documented and closed seven Jira lab tickets and wrote a guide for troubleshooting a missing drive.
 
 ---
 
-## Tech stack
+## Tech Stack
 
-Windows Server 2025 · Windows 11 · Oracle VirtualBox · Active Directory Domain Services · DNS · Group Policy · Windows PowerShell 5.1 · Jira Service Management
+[![Windows Server 2025](https://img.shields.io/badge/Windows_Server_2025-0078D4?style=flat-square)](https://learn.microsoft.com/en-us/windows-server/)
+[![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=flat-square)](https://www.microsoft.com/windows/windows-11)
+[![Oracle VirtualBox](https://img.shields.io/badge/Oracle_VirtualBox-46576D?style=flat-square)](https://www.virtualbox.org/)
+[![Active Directory Domain Services](https://img.shields.io/badge/Active_Directory_Domain_Services-087C69?style=flat-square)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/)
+[![DNS](https://img.shields.io/badge/DNS-11669A?style=flat-square)](https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-top)
+[![Group Policy](https://img.shields.io/badge/Group_Policy-11669A?style=flat-square)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview)
+[![Windows PowerShell 5.1](https://img.shields.io/badge/Windows_PowerShell_5.1-385A9D?style=flat-square)](https://learn.microsoft.com/en-us/powershell/scripting/what-is-windows-powershell?view=powershell-5.1)
+[![Jira Service Management](https://img.shields.io/badge/Jira_Service_Management-6048A0?style=flat-square)](https://www.atlassian.com/software/jira/service-management)
 
 ---
 
