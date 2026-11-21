@@ -1,41 +1,82 @@
 # Part 1: Build the Windows Domain
 
-> **Objective:** Build a Windows domain for Borough Dispatch, a fictional company with 20 employees across five departments. Manage employee accounts centrally and verify that an employee can use one of those accounts to sign in to a company workstation.
+> **Objective:** I built a Windows domain for Borough Dispatch, a fictional company with 20 employees across five departments. My first goal was to give an employee one company account they could use to sign in to a workstation. I followed Maya Patel from her Dispatch account in Active Directory to her first verified sign-in on `BD-PC01`.
 
 ![Windows domain foundation](../architecture/foundation.svg)
 
 ## Create the first virtual machine
 
-I started on a Windows 10 Pro host with Oracle VirtualBox. The first machine I created was `BD-DC01`: two virtual CPUs, 4 GB of memory, and an 80 GB virtual disk running Windows Server 2025. At this stage it was a standalone Windows server. Its eventual job was to hold the company directory, answer DNS requests for the domain, and host the department shares.
+I started on a Windows 10 Pro host with Oracle VirtualBox. I configured `BD-DC01` with the Windows Server 2025 installation image, two virtual CPUs, 4 GB of RAM, and an 80 GB virtual disk.
+
+![VirtualBox creation summary for BD-DC01](../part-1/server-vm.png)
 
 ## Configure the lab network
 
-I created a VirtualBox NAT network named `BoroughDispatch-NAT` on `10.30.10.0/24`, with `10.30.10.1` as the gateway. I disabled VirtualBox DHCP and assigned the server a static address. Later, when I built the workstation, I placed it on the same network.
+I created `BoroughDispatch-NAT` on `10.30.10.0/24`, with gateway `10.30.10.1` and VirtualBox DHCP disabled.
 
-| Machine | Operating system | IP address | DNS setting |
-|---|---|---|---|
-| `BD-DC01` | Windows Server 2025 | `10.30.10.10` | `127.0.0.1` — its own DNS service |
-| `BD-PC01` | Windows 11 Enterprise | `10.30.10.20` | `10.30.10.10` — the domain controller |
+![VBoxManage confirms the lab subnet, gateway and DHCP setting](../part-1/nat-network.png)
 
-The workstation’s IP address and DNS setting served different purposes. `10.30.10.20` identified the workstation itself. `10.30.10.10` told it where to ask for names inside the company domain. That distinction became the key to diagnosing a support ticket in Part 3.
+I assigned `BD-DC01` the static address `10.30.10.10` so the workstation would have a consistent address for DNS. Before setting up the domain, I verified that the server could reach `www.microsoft.com` on TCP port 443.
 
-## Create the domain and company directory
+![Initial server IP settings and successful outbound TCP test](../part-1/server-address.png)
 
-On `BD-DC01`, I installed Active Directory Domain Services and promoted the server to a domain controller for a new forest, `boroughdispatch.test`. I verified domain DNS resolution before moving on to employee accounts.
+## Promote the server and verify DNS
 
-In Active Directory, I created organizational units for **Employees**, **Groups**, and **Workstations**. Under Employees, I created a separate OU for each department and provisioned 20 standard user accounts:
+I installed Active Directory Domain Services and promoted the server to a domain controller for a new forest, `boroughdispatch.test`. Before promotion, `BD-DC01` reported `WORKGROUP`. After promotion and restart, the same check returned `boroughdispatch.test` and domain role `5`, confirming that the server was now a domain controller.
+
+**Before promotion**
+
+![BD-DC01 in WORKGROUP with domain role 2](../part-1/before-promotion.png)
+
+**After promotion**
+
+![BD-DC01 in boroughdispatch.test with domain role 5](../part-1/after-promotion.png)
+
+After promotion, I verified that `BD-DC01` used its own DNS service (`127.0.0.1`) and had `1.1.1.1` configured as its forwarder for external lookups.
+
+![PowerShell shows the DNS client setting and external forwarder](../part-1/domain-dns.png)
+
+## Organize employee identities
+
+I provisioned 20 standard accounts in departmental organizational units (OUs):
 
 | Dispatch | Drivers | Finance | HR | IT |
 |---:|---:|---:|---:|---:|
 | 6 | 8 | 2 | 2 | 2 |
 
-I also created five departmental security groups and verified their membership. Maya Patel, for example, had an account in the Dispatch OU and belonged to `GG_Dispatch`. Those were separate decisions: the OU determined where her account was managed; the security group would determine which department resources she could use.
+I organized employee accounts by department and used security groups to represent department membership. Here, Maya Patel appears among the six members of `GG_Dispatch`.
 
-## Join the workstation and verify employee sign-in
+![Five department OUs and the six members of GG_Dispatch](../part-1/dispatch-members.png)
 
-I created `BD-PC01`, installed Windows 11, configured its static IP and DNS settings, and joined it to `boroughdispatch.test`. After restarting, I signed in as Maya and verified her domain identity and group membership. I moved the computer account into the Workstations OU so workstation policies could be applied there. `BD-DC01` remained in the Domain Controllers OU.
+## Configure the workstation
 
-**Result:** An account created on the server could sign in on a separate Windows workstation. That met the original objective and gave me a working employee session for testing access in Part 2.
+I built a separate Windows 11 workstation so I could test sign-in from the employee’s side. This is `BD-PC01` before I switched its adapter from ordinary NAT to the shared `BoroughDispatch-NAT` network.
+
+![BD-PC01 hardware and initial NAT adapter in VirtualBox](../part-1/workstation-vm.png)
+
+I assigned `BD-PC01` the address `10.30.10.20` and pointed its DNS settings to `BD-DC01` at `10.30.10.10`. This gave the workstation a way to find the Borough Dispatch domain by name.
+
+![Workstation IPv4 settings with BD-DC01 as preferred DNS server](../part-1/workstation-ip.png)
+
+### Check that Windows can find and reach the domain controller
+
+Before joining the domain, I checked two things separately. The DNS service record identified `bd-dc01.boroughdispatch.test` as a domain controller. From the workstation, a second test confirmed that I could reach its LDAP port, TCP 389.
+
+![DNS service record points to BD-DC01](../part-1/domain-discovery.png)
+
+![Successful TCP 389 test from the workstation to the domain controller](../part-1/ldap-connectivity.png)
+
+### Place the workstation in Active Directory
+
+After joining `BD-PC01` to the domain, I moved its computer account into the Workstations OU. That gave me a place to apply computer policies, including the automatic screen lock I tested later. `BD-DC01` remained in the Domain Controllers OU.
+
+![BD-PC01 computer account in the Workstations OU](../part-1/workstations-ou.png)
+
+## Verify an employee sign-in
+
+I signed in to `BD-PC01` as Maya Patel. PowerShell confirmed both her domain identity and her Dispatch group membership. I would use this same account in Part 2 to test which department folders she could open.
+
+![Maya’s Windows session on BD-PC01 shows her domain identity and enabled GG_Dispatch membership](../part-1/maya-session.png)
 
 ---
 
