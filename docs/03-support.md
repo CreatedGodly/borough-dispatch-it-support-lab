@@ -1,62 +1,43 @@
-# Part 3: Help desk operations
+# Part 3: Troubleshoot & Resolve Support Tickets
 
-> **From symptom to verified fix** — Jira records the case; the employee workstation is where I test whether service has returned.
-
-## Objective
-
-Diagnose access, account and connectivity problems without changing unrelated settings.
-
-## Technologies
-
-Jira Service Management · Windows PowerShell · Active Directory · DNS · Windows file sharing
-
-## Architecture
+> **Objective:** Use Jira Service Management to document employee problems, investigate them on the appropriate machine, and verify recovery before closing each ticket.
 
 ![Diagnostic decisions across three cases](../architecture/triage.svg)
 
----
+## Establish the support workflow
 
-## Section 3.1: Case register
+I set up **Borough Dispatch IT Support** in Jira Service Management. Jira held the symptom, investigation notes, and resolution. The technical work happened on the VirtualBox host, domain controller, or employee workstation, depending on the issue.
 
-| Ticket | Case | Outcome |
-| --- | --- | --- |
-| IT-1 | Sign-in failure | Maya signed in; recorded retrospectively |
-| IT-2 | Host disk filled | Workstation VM moved and sign-in verified; recorded retrospectively |
-| IT-3 | Missing drive mapping | Direct path opened; user policy refresh restored S: |
-| IT-4 | Account lockout | Unlocked Maya; existing password and drive access worked |
-| IT-5 | DNS timeout | Corrected client DNS and retested access by name |
-| IT-6 | Missing department membership | Restored membership; fresh sign-in and file save/reopen passed |
-| IT-7 | Deleted file | Restored one file and verified its contents and readability |
+The first two tickets were **retrospectives** of problems encountered during the build. The remaining five were **controlled exercises** in the working lab.
 
----
+| Ticket | Problem | How I verified the outcome |
+|---|---|---|
+| **IT-1** | Maya could not sign in to `BD-PC01` | Confirmed successful domain sign-in. The original cause was not established. |
+| **IT-2** | The host’s `C:` drive filled and the workstation VM paused | Moved the workstation VM to `Z:` and verified that Maya could sign in again. |
+| **IT-3** | The department `S:` drive was missing | Opened Dispatch by its direct network path, refreshed user policy on `BD-PC01`, and verified that `S:` returned and opened. |
+| **IT-4** | Maya’s account was locked | Confirmed the lockout in AD, unlocked the account with PowerShell, and tested Maya’s existing password and drive access. |
+| **IT-5** | The workstation could not resolve the domain controller’s name | Restored the client DNS setting, repeated the lookup, and opened Dispatch using the server’s full name. |
+| **IT-6** | Maya could sign in but received *Access denied* opening Dispatch | Restored her department group membership, started a fresh session, and verified that she could save and reopen a file. |
+| **IT-7** | A departmental file was deleted | Restored the file from an external copy, checked both lines of its contents, and verified Maya could read it from `BD-PC01`. |
 
-## Section 3.2: Diagnose a DNS fault · IT-5
+## Use a diagnostic test to choose the fix
 
-### Observation
-
-A lookup for the domain controller timed out on BD-PC01. Before treating the server as unavailable, I tested its file-sharing port directly by IP.
+**IT-5: Is the server unreachable, or is the name lookup failing?** After deliberately changing the workstation’s DNS setting, I ran two checks from `BD-PC01`:
 
 ```powershell
 Resolve-DnsName BD-DC01.boroughdispatch.test -DnsOnly
 Test-NetConnection -ComputerName 10.30.10.10 -Port 445
 ```
 
-| Test during the fault | Result | Interpretation |
-| --- | --- | --- |
-| DNS lookup | Timeout | The configured resolver did not answer the lookup |
-| TCP 445 by IP | True | The workstation could still reach the server on that port |
+The name lookup timed out, but the TCP connection to port 445 succeeded by IP. That narrowed the investigation: the workstation could still reach the server’s file-sharing port without using DNS. I restored the client DNS setting to `10.30.10.10`, cleared the DNS cache, and repeated the lookup. The name resolved, and Maya could open the folder by its full network path. Folder access during the fault was not tested; the failed lookup and successful TCP test were the evidence used to choose the fix.
 
-### Resolution
+**IT-3 and IT-6: Is the shortcut missing, or has the employee lost access?** In both cases, the useful first test was to open the Dispatch folder directly. In IT-3, the folder opened, so I refreshed user policy on the affected workstation to restore the mapping. In IT-6, the direct path returned *Access denied*. I checked Maya’s group membership and restored the missing `GG_Dispatch` membership. No folder permissions needed to change.
 
-I restored the workstation’s DNS setting to 10.30.10.10 and cleared its DNS cache. The name resolved again, and Maya opened the folder using the server’s full name. Folder access during the fault was not tested.
+## Turn a resolved case into a reusable guide
 
----
+I used those two drive cases to write [KB-001: Missing Department Drive](KB-001.md). Its first diagnostic step separates a missing mapping from an actual access problem. That gives the next technician a reason for choosing a fix before running a command or changing permissions.
 
-## Section 3.3: Distinguish a shortcut from a permission
-
-In IT-3, Maya could open Dispatch by its direct path. Refreshing user policy on her workstation restored the drive letter. In IT-6, the direct path returned *Access denied*. Restoring Maya to GG_Dispatch and signing in again restored access without changing folder permissions.
-
-**Support article:** [KB-001 · Missing department drive](KB-001.md)
+**Result:** I documented seven lab cases and verified recovery through employee actions: signing in, opening a share, saving a file, or reading restored content. The tickets show what I did for a particular case; the knowledge article shows how another technician could approach the next one.
 
 ---
 
