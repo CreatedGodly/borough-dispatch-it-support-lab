@@ -39,5 +39,3 @@ I built a Windows domain for Borough Dispatch, a fictional company with 20 emplo
 IT Support Technician based in Queens, NY.
 
 [LinkedIn](https://www.linkedin.com/in/daniel-singh-07566538b/)
-
-Layout reference: [Alvin Alves’s Enterprise Identity Lab](https://github.com/AlvinAlves27/enterprise-identity-lab).
