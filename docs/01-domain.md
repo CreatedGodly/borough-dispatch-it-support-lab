@@ -22,7 +22,7 @@ I assigned `BD-DC01` the static address `10.30.10.10` so the workstation would h
 
 ## Promote the server and verify DNS
 
-I installed Active Directory Domain Services and promoted the server to a domain controller for a new forest, `boroughdispatch.test`. Before promotion, `BD-DC01` reported `WORKGROUP`. After promotion and restart, the same check returned `boroughdispatch.test` and domain role `5`, confirming that the server was now a domain controller.
+Installing Active Directory Domain Services added the role to Windows Server. I then used the promotion wizard to create a new forest named `boroughdispatch.test`. That made `BD-DC01` the first domain controller for the company. Before promotion, `BD-DC01` reported `WORKGROUP`. After promotion and restart, the same check returned `boroughdispatch.test` and domain role `5`, confirming that the server was now a domain controller.
 
 **Before promotion**
 
@@ -68,7 +68,9 @@ Before joining the domain, I checked two things separately. The DNS service reco
 
 ### Place the workstation in Active Directory
 
-After joining `BD-PC01` to the domain, I moved its computer account into the Workstations OU. That gave me a place to apply computer policies, including the automatic screen lock I tested later. `BD-DC01` remained in the Domain Controllers OU.
+Once the DNS and connectivity checks passed, I joined `BD-PC01` to `boroughdispatch.test` and restarted it. At the Windows sign-in screen, I chose **Other user** and entered `maya.patel@boroughdispatch.test`. This tested whether an account created on the server could sign in on the workstation.
+
+I moved its computer account into the Workstations OU. That gave me a place to apply computer policies, including the automatic screen lock I tested later. `BD-DC01` remained in the Domain Controllers OU.
 
 ![BD-PC01 computer account in the Workstations OU](../part-1/workstations-ou.png)
 
