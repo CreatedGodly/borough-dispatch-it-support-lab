@@ -12,6 +12,12 @@ I built a Windows domain for Borough Dispatch, a fictional company with 20 emplo
 
 **Featured work:** [Diagnosing a DNS timeout on BD-PC01](docs/03-support.md#it-5--diagnose-a-dns-timeout-on-bd-pc01) · [KB-001: Troubleshoot a missing department drive](docs/KB-001.md)
 
+## Windows VM architecture
+
+![Windows 10 Pro host running two VirtualBox VMs: Maya signs in on BD-PC01, the Windows 11 workstation, and BD-DC01 provides Active Directory, DNS, and department shares.](architecture/foundation.svg)
+
+## Lab accomplishments
+
 ![Lab tools and verified outcomes](architecture/overview.svg)
 
 ## Tech Stack
